@@ -45,7 +45,7 @@ GhostPixel is built for education, ethical hacking, and civic empowerment. Alway
 
 ## 📡 Credits
 
-Built by [Your Name] in the Bronx.  
+Built by [droidjedininja] in the Bronx.  
 Remix it. Teach with it. Build movements with it.
 
 > “Every broken pixel is a chance to teach fallback logic and build civic power.”
