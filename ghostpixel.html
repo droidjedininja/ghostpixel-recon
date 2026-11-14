@@ -2,137 +2,14 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>GhostPixel Recon</title>
-  <style>
-    body {
-      background-color: #111;
-      color: #eee;
-      font-family: monospace;
-      padding: 20px;
-    }
-    h1 {
-      color: #0ff;
-      text-shadow: 0 0 5px #0ff;
-    }
-    .result {
-      margin-bottom: 10px;
-      padding: 5px;
-      border-left: 4px solid;
-    }
-    .loaded { border-color: #0f0; }
-    .failed { border-color: #f00; }
-    .redirect { border-color: #ff0; }
-    .meta { font-size: 0.9em; color: #aaa; }
-    input, select, button {
-      margin: 10px 0;
-      padding: 5px;
-      font-family: monospace;
-      background: #222;
-      color: #eee;
-      border: 1px solid #555;
-    }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="refresh" content="0; url=https://droidjedininja.github.io/ghostpixel-recon-v2/">
+  <link rel="canonical" href="https://droidjedininja.github.io/ghostpixel-recon-v2/">
+  <title>GhostPixel Recon has moved</title>
 </head>
 <body>
-  <h1>GhostPixel Recon</h1>
-  <p>Probing image endpoints for load success, redirect behavior, and SSRF exposure.</p>
-
-  <label for="mode">Preset Targets:</label>
-  <select id="mode">
-    <option value="demo">Demo Mode</option>
-    <option value="custom">Custom Mode</option>
-  </select>
-
-  <br>
-  <label for="customUrl">Test a Custom URL:</label>
-  <input type="text" id="customUrl" placeholder="https://example.com/image.jpg">
-  <button onclick="runRecon()">Run Recon</button>
-
-  <div id="results"></div>
-  <button onclick="downloadLog()">Download Log</button>
-
-  <script>
-    const demoTargets = [
-      "https://nba.com/valid.jpg",
-      "https://nba.com/broken.jpg",
-      "https://nba.com/redirect?url=http://evil.com",
-      "http://169.254.169.254/latest/meta-data/"
-    ];
-
-    let results = [];
-
-    function runRecon() {
-      results = [];
-      document.getElementById("results").innerHTML = "";
-
-      const mode = document.getElementById("mode").value;
-      const custom = document.getElementById("customUrl").value.trim();
-      const targets = mode === "demo" ? [...demoTargets] : [];
-
-      if (custom) targets.unshift(custom);
-
-      targets.forEach(url => testImage(url));
-    }
-
-    function testImage(url) {
-      const img = new Image();
-      const start = performance.now();
-
-      img.onload = () => {
-        logResult(url, "✅ Loaded", "loaded", performance.now() - start);
-      };
-
-      img.onerror = () => {
-        logResult(url, "❌ Failed", "failed", performance.now() - start);
-      };
-
-      img.src = url;
-      checkHeaders(url);
-    }
-
-    async function checkHeaders(url) {
-      try {
-        const res = await fetch(url, { method: 'HEAD' });
-        const location = res.headers.get("Location");
-        if (location) {
-          logResult(url, `🔁 Redirect → ${location}`, "redirect", 0);
-        }
-      } catch (err) {
-        console.warn(`Header check failed for ${url}`);
-      }
-    }
-
-    function logResult(url, status, cssClass, time) {
-      results.push({ url, status, cssClass, time });
-      updateUI();
-      sendToWebhook({ url, status, time });
-    }
-
-    function updateUI() {
-      const container = document.getElementById("results");
-      container.innerHTML = results.map(r => `
-        <div class="result ${r.cssClass}">
-          <strong>${r.status}</strong><br>
-          <span class="meta">${r.url} (${r.time.toFixed(1)}ms)</span>
-        </div>
-      `).join("");
-    }
-
-    function downloadLog() {
-      const blob = new Blob([JSON.stringify(results, null, 2)], { type: "application/json" });
-      const link = document.createElement("a");
-      link.href = URL.createObjectURL(blob);
-      link.download = "ghostpixel-log.json";
-      link.click();
-    }
-
-    function sendToWebhook(data) {
-      fetch("https://your-bugbounty-endpoint.example.com/log", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      }).catch(() => console.warn("Webhook failed"));
-    }
-  </script>
+  <h1>GhostPixel Recon has moved</h1>
+  <p><a href="https://droidjedininja.github.io/ghostpixel-recon-v2/">Continue to GhostPixel Recon v2</a>.</p>
+  <p><a href="https://github.com/droidjedininja/ghostpixel-recon-v2">View the v2 source code and documentation</a>.</p>
 </body>
 </html>
